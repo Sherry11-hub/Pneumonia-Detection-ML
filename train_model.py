@@ -1,25 +1,3 @@
-"""
-Pneumonia Detection from Chest X-rays
-Training Script — Transfer Learning with MobileNetV2
-
-Dataset: "Chest X-Ray Images (Pneumonia)" from Kaggle
-https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia
-
-Folder structure expected:
-chest_xray/
-    train/
-        NORMAL/
-        PNEUMONIA/
-    val/
-        NORMAL/
-        PNEUMONIA/
-    test/
-        NORMAL/
-        PNEUMONIA/
-
-Run this in VS Code, Jupyter, or Google Colab.
-"""
-
 import os
 import numpy as np
 import matplotlib.pyplot as plt
@@ -31,20 +9,16 @@ from tensorflow.keras import layers, models
 from sklearn.metrics import classification_report, confusion_matrix
 
 
-# ----------------------------------------------------------------------
 # STEP 1 — CONFIG
-# ----------------------------------------------------------------------
 
-DATASET_DIR = "chest_xray"          # change this if your folder is elsewhere
+DATASET_DIR = "chest_xray"          
 IMG_SIZE = (224, 224)
 BATCH_SIZE = 32
 EPOCHS = 10
 MODEL_SAVE_PATH = "pneumonia_detector.h5"
 
 
-# ----------------------------------------------------------------------
 # STEP 2 — EXPLORE THE DATA
-# ----------------------------------------------------------------------
 
 train_dir = os.path.join(DATASET_DIR, "train")
 val_dir = os.path.join(DATASET_DIR, "val")
@@ -58,9 +32,7 @@ print("Test NORMAL:", len(os.listdir(os.path.join(test_dir, "NORMAL"))))
 print("Test PNEUMONIA:", len(os.listdir(os.path.join(test_dir, "PNEUMONIA"))))
 
 
-# ----------------------------------------------------------------------
 # STEP 3 — PREPROCESS THE IMAGES
-# ----------------------------------------------------------------------
 
 # Training data — with augmentation to help the model generalize
 train_datagen = ImageDataGenerator(
@@ -92,22 +64,20 @@ test_data = val_test_datagen.flow_from_directory(
     target_size=IMG_SIZE,
     batch_size=BATCH_SIZE,
     class_mode="binary",
-    shuffle=False               # important — keeps labels aligned for evaluation
+    shuffle=False               
 )
 
 print("\nClass indices:", train_data.class_indices)   # {'NORMAL': 0, 'PNEUMONIA': 1}
 
 
-# ----------------------------------------------------------------------
 # STEP 4 — BUILD THE MODEL (TRANSFER LEARNING WITH MobileNetV2)
-# ----------------------------------------------------------------------
 
 base_model = MobileNetV2(
     input_shape=(224, 224, 3),
     include_top=False,
     weights="imagenet"
 )
-base_model.trainable = False   # freeze the pre-trained layers
+base_model.trainable = False   
 
 model = models.Sequential([
     base_model,
@@ -126,9 +96,7 @@ model.compile(
 model.summary()
 
 
-# ----------------------------------------------------------------------
 # STEP 5 — TRAIN THE MODEL
-# ----------------------------------------------------------------------
 
 history = model.fit(
     train_data,
@@ -137,9 +105,7 @@ history = model.fit(
 )
 
 
-# ----------------------------------------------------------------------
 # STEP 6 — EVALUATE THE MODEL
-# ----------------------------------------------------------------------
 
 # --- Accuracy & Loss curves ---
 fig, axes = plt.subplots(1, 2, figsize=(12, 4))
@@ -187,9 +153,7 @@ with open("classification_report.txt", "w") as f:
     f.write(report)
 
 
-# ----------------------------------------------------------------------
 # STEP 7 — SAVE THE MODEL
-# ----------------------------------------------------------------------
 
 model.save(MODEL_SAVE_PATH)
 print(f"\n✅ Model saved as {MODEL_SAVE_PATH}")
