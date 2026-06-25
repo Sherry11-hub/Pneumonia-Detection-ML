@@ -177,8 +177,10 @@ Trained for **10 epochs** using a frozen MobileNetV2 base (only 164K of 2.42M pa
 
 The model leans toward catching pneumonia cases (95% recall on Pneumonia) at the cost of some false positives on Normal images (49 normal X-rays misclassified as pneumonia). For a screening tool, that's a reasonable trade-off — missing a pneumonia case is generally worse than a false alarm — but it's worth knowing before drawing conclusions from the accuracy number alone.
 
-![Training Curves](training_curves.png)
-![Confusion Matrix](confusion_matrix.png)
+<img width="1325" height="436" alt="Screenshot 2026-06-25 225424" src="https://github.com/user-attachments/assets/a78331c9-4b37-4f23-956b-0085bc907dff" />
+
+<img width="492" height="411" alt="Screenshot 2026-06-25 225431" src="https://github.com/user-attachments/assets/bd031f47-0bef-428f-af1b-d279c6499f47" />
+
 
 ---
 
